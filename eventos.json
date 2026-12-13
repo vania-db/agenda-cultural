@@ -3,6 +3,127 @@
     {
       "id": "orga-covoiturage",
       "titre": "Orga covoiturage",
+      "description": "Proposez ou trouvez une place en voiture pour rejoindre les événements à Carcassonne et alentours.",
+      "link": "https://chat.whatsapp.com/TON_LIEN_COVOITURAGE",
+      "cta": "Rejoindre le covoiturage"
+    },
+    {
+      "id": "blabla-zone",
+      "titre": "Blabla zone (questions et discussions)",
+      "description": "Un espace dédié aux questions pratiques et échanges sans encombrer le fil d'annonces.",
+      "link": "https://chat.whatsapp.com/TON_LIEN_BLABLA",
+      "cta": "Rejoindre la discussion"
+    },
+    {
+      "id": "annonces-whatsapp",
+      "titre": "Canal Annonces WhatsApp",
+      "description": "Recevez chaque semaine le récapitulatif de l'agenda culturel directement sur votre téléphone.",
+      "link": "https://chat.whatsapp.com/TON_LIEN_COMMUNAUTE",
+      "cta": "Accéder à la communauté"
+    }
+  ],
+  "events": [
+    {
+      "id": "odyssee-merveilleuse-2026",
+      "agenda": "concerts-spectacles",
+      "sousCategorie": "Exposition",
+      "titulo": "L'Odyssée merveilleuse",
+      "fecha": "2026-12-15",
+      "fechaLabel": "En ce moment · Exposition",
+      "horaInicio": "10:00",
+      "horaFin": "18:00",
+      "lugar": "Carcassonne",
+      "imagen": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Exposition culturelle à découvrir à Carcassonne. Consultez les horaires et modalités d'accès sur le site officiel.",
+      "link": "https://www.carcassonne.org/manifestations/exposition-lodyssee-merveilleuse"
+    },
+    {
+      "id": "festival-film-politique-2026",
+      "agenda": "concerts-spectacles",
+      "sousCategorie": "Festival / Cinéma",
+      "titulo": "Festival international du film politique",
+      "fecha": "2026-12-17",
+      "fechaLabel": "Programmation en ligne",
+      "horaInicio": "18:00",
+      "horaFin": "23:00",
+      "lugar": "Carcassonne",
+      "imagen": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "La programmation complète du Festival international du film politique est en ligne.",
+      "link": "https://festival-cinema-carcassonne.org/"
+    },
+    {
+      "id": "tango-brunch-carcassonne-2026",
+      "agenda": "concerts-spectacles",
+      "sousCategorie": "Danse / Rencontre",
+      "titulo": "Le Tango Brunch de Carcassonne",
+      "fecha": "2026-12-20",
+      "horaInicio": "11:30",
+      "horaFin": "16:00",
+      "lugar": "Carcassonne",
+      "imagen": "https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Moment convivial autour du tango et d'un brunch à Carcassonne.",
+      "link": "https://share.google/PWV67KbNhyRYHuovH"
+    },
+    {
+      "id": "gospel-noel-nebulleuse-2026",
+      "agenda": "concerts-spectacles",
+      "sousCategorie": "Concert",
+      "titulo": "Concert de Gospel de Noël — La Nébulleuse",
+      "fecha": "2026-12-12",
+      "horaInicio": "21:00",
+      "horaFin": "23:00",
+      "lugar": "Basilique Saint-Celse et Saint-Nazaire, Cité de Carcassonne",
+      "imagen": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Organisé par La Nébulleuse avec Gospelize it Project (Montpellier) et La Nébulleuse Gospel (Carcassonne), dirigés par Emma Lamadji. Tarifs : 10€ Mini / 15€ Normal / 20€ Soutien (gratuit -8 ans).",
+      "link": "https://www.helloasso.com/associations/la-nebulleuse/evenements/concert-de-gospel-de-noel-samedi-12-decembre-21h-basilique-st-naza"
+    },
+    {
+      "id": "atelier-bibliocreatif-mjc-2026",
+      "agenda": "stages-ateliers",
+      "sousCategorie": "Atelier",
+      "titulo": "Atelier bibliocréatif — MJC Carcassonne",
+      "fecha": "2026-12-16",
+      "fechaLabel": "Programme de décembre · MJC Carcassonne",
+      "horaInicio": "14:00",
+      "horaFin": "17:00",
+      "lugar": "MJC Carcassonne",
+      "imagen": "https://mjc-carca.org/wp-content/uploads/2026/11/Decembre-768x1086.png",
+      "descripcion": "Atelier créatif proposé dans le programme de décembre de la MJC Carcassonne.",
+      "link": "https://mjc-carca.org/wp-content/uploads/2026/11/Decembre-768x1086.png"
+    },
+    {
+      "id": "stage-mjc-carcassonne-21dec",
+      "agenda": "stages-ateliers",
+      "sousCategorie": "Stage",
+      "titulo": "Stage MJC Carcassonne",
+      "fecha": "2026-12-21",
+      "horaInicio": "10:00",
+      "horaFin": "17:00",
+      "lugar": "MJC Carcassonne",
+      "imagen": "img/stage-mjc-21-dec.jpg",
+      "descripcion": "Stage culturel à la MJC Carcassonne le lundi 21 décembre.",
+      "link": "https://mjc-carca.org/"
+    },
+    {
+      "id": "soiree-js-mjc-04dec",
+      "agenda": "jeux-societe",
+      "sousCategorie": "Soirée Jeux",
+      "titulo": "Soirée Jeux de Société — MJC Carcassonne",
+      "fecha": "2026-12-04",
+      "horaInicio": "19:30",
+      "horaFin": "23:30",
+      "lugar": "MJC Carcassonne",
+      "imagen": "https://mjc-carca.org/wp-content/uploads/2026/11/PVDM-dec-26-A3-A4-PRINT1-768x1086.jpg",
+      "descripcion": "Soirée jeux de société organisée à la MJC Carcassonne.",
+      "link": "https://mjc-carca.org/wp-content/uploads/2026/11/PVDM-dec-26-A3-A4-PRINT1-768x1086.jpg"
+    }
+  ]
+}
+{
+  "subagendas": [
+    {
+      "id": "orga-covoiturage",
+      "titre": "Orga covoiturage",
       "description": "Proposez ou trouvez une place en voiture pour rejoindre les concerts, spectacles, stages ou marchés d'art.",
       "link": "https://exemple.fr/covoiturage",
       "cta": "Organiser un trajet"
