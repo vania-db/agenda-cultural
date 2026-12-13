@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Culturelle — Programmation & Événements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-kicker">Saison 2026 — 2027</span>
+        <h1>Agenda Culturel</h1>
+      </div>
+      <nav class="main-nav">
+        <a href="#cette-semaine">Cette semaine</a>
+        <a href="#calendrier">Calendrier</a>
+        <a href="#archives">Archives</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO : ÉVÉNEMENTS DE LA SEMAINE -->
+    <section id="cette-semaine" class="hero-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>À l'affiche cette semaine</h2>
+          <div class="slider-controls">
+            <button id="prev-slide" aria-label="Précédent">←</button>
+            <button id="next-slide" aria-label="Suivant">→</button>
+          </div>
+        </div>
+        <div id="hero-carousel" class="hero-carousel" aria-live="polite">
+          <!-- Généré dynamiquement par app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDRIER INTERACTIF & DÉTAIL DU JOUR -->
+    <section id="calendrier" class="calendar-section">
+      <div class="container calendar-layout">
+        <div class="calendar-wrapper">
+          <div class="calendar-header">
+            <button id="prev-month" aria-label="Mois précédent">←</button>
+            <h2 id="current-month-label">Décembre 2026</h2>
+            <button id="next-month" aria-label="Mois suivant">→</button>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid">
+            <!-- Cases du mois générées par app.js -->
+          </div>
+          <p class="calendar-legend"><span class="dot-sample"></span> Jour avec événement programmé</p>
+        </div>
+
+        <aside class="day-detail-panel">
+          <span class="detail-kicker">Sélection du jour</span>
+          <h3 id="selected-date-title">Tous les événements à venir</h3>
+          <div id="day-events-list" class="day-events-list">
+            <!-- Fiches des événements du jour sélectionné -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ARCHIVES AUTOMATIQUES -->
+    <section id="archives" class="archive-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>Événements passés</h2>
+            <p class="section-subtitle">Mémoire de la programmation récente</p>
+          </div>
+        </div>
+        <div id="archive-grid" class="archive-grid">
+          <!-- Événements passés générés par app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Agenda Culturel — Mis à jour chaque semaine.</p>
+      <p class="footer-note">Les visuels d'archives de plus de 30 jours sont automatiquement retirés.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

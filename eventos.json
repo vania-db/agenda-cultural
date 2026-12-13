@@ -1,0 +1,62 @@
+[
+  {
+    "id": "concert-hiver-2026",
+    "titulo": "Quatuor à Cordes : Nocturnes d'Hiver",
+    "categoria": "Concert",
+    "fecha": "2026-12-16",
+    "horaInicio": "20:00",
+    "horaFin": "22:00",
+    "lugar": "Auditorium Saint-Germain",
+    "imagen": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80",
+    "descripcion": "Un programme intimiste autour de Debussy, Ravel et des créations contemporaines pour cordes.",
+    "link": "https://exemple.fr/billetterie-quatuor"
+  },
+  {
+    "id": "expo-lumiere-2026",
+    "titulo": "Exposition : Architectures de Lumière",
+    "categoria": "Exposition",
+    "fecha": "2026-12-18",
+    "horaInicio": "18:30",
+    "horaFin": "21:00",
+    "lugar": "Galerie du Cloître",
+    "imagen": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80",
+    "descripcion": "Vernissage et parcours sensoriel à travers douze installations monumentales.",
+    "link": "https://exemple.fr/expo-lumiere"
+  },
+  {
+    "id": "conf-design-2026",
+    "titulo": "Conférence : L'Art dans l'Espace Public",
+    "categoria": "Conférence",
+    "fecha": "2026-12-22",
+    "horaInicio": "19:00",
+    "horaFin": "20:30",
+    "lugar": "Amphithéâtre des Arts",
+    "imagen": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
+    "descripcion": "Table ronde avec trois urbanistes et plasticiens sur le rôle culturel des places urbaines.",
+    "link": "https://exemple.fr/conference-art"
+  },
+  {
+    "id": "spectacle-passe-recent",
+    "titulo": "Danse Contemporaine : Corps & Mémoire",
+    "categoria": "Spectacle",
+    "fecha": "2026-12-04",
+    "horaInicio": "20:30",
+    "horaFin": "22:00",
+    "lugar": "Théâtre de la Ville",
+    "imagen": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80",
+    "descripcion": "Pièce chorégraphique pour six danseurs explorant la mémoire collective.",
+    "link": "https://exemple.fr/danse-memoire"
+  },
+  {
+    "id": "expo-passee-30j",
+    "titulo": "Rétrospective Photographie Argentique",
+    "categoria": "Exposition",
+    "fecha": "2026-10-20",
+    "horaInicio": "14:00",
+    "horaFin": "19:00",
+    "lugar": "Pavillon Ouest",
+    "imagen": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=80",
+    "descripcion": "Tirages originaux des années 1970 issus des archives municipales.",
+    "link": "https://exemple.fr/retrospective-photo"
+  }
+]
