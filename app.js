@@ -1,45 +1,71 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  const heroCarousel = document.getElementById('hero-carousel');
+  const AGENDAS = [
+    {
+      id: 'concerts-spectacles',
+      label: 'Concerts, spectacles, expos, conférences',
+      color: '#8c3b2b'
+    },
+    {
+      id: 'stages-ateliers',
+      label: 'Stages & ateliers (danse, cirque, théâtre, musique...)',
+      color: '#235789'
+    },
+    {
+      id: 'jeux-societe',
+      label: 'Jeux de société',
+      color: '#2e6f40'
+    },
+    {
+      id: 'foires-marche-art',
+      label: "Foires et marché d'art",
+      color: '#9b6b18'
+    }
+  ];
+
+  const fourHeroesContainer = document.getElementById('four-heroes-container');
+  const colorLegendBar = document.getElementById('color-legend-bar');
   const calendarGrid = document.getElementById('calendar-grid');
   const currentMonthLabel = document.getElementById('current-month-label');
   const selectedDateTitle = document.getElementById('selected-date-title');
   const dayEventsList = document.getElementById('day-events-list');
+  const subagendasGrid = document.getElementById('subagendas-grid');
   const archiveGrid = document.getElementById('archive-grid');
 
   let events = [];
-  let currentDate = new Date(); // Date réelle du navigateur
-  let displayedYear = currentDate.getFullYear();
-  let displayedMonth = currentDate.getMonth();
+  let subagendas = [];
+  let activeAgendaFilter = 'all';
 
-  // Normaliser "aujourd'hui" à minuit pour comparer les jours proprement
-  const todayMidnight = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let displayedYear = now.getFullYear();
+  let displayedMonth = now.getMonth();
 
-  // Charger les données depuis eventos.json
   try {
     const response = await fetch('eventos.json');
-    events = await response.json();
-  } catch (error) {
-    console.error('Erreur lors du chargement de eventos.json:', error);
-    heroCarousel.innerHTML = '<p>Impossible de charger la programmation.</p>';
+    const data = await response.json();
+    events = data.events || [];
+    subagendas = data.subagendas || [];
+  } catch (err) {
+    console.error('Erreur chargement eventos.json:', err);
+    fourHeroesContainer.innerHTML = '<p>Impossible de charger la programmation.</p>';
     return;
   }
 
-  // Générer le lien Google Agenda sans API ni serveur
-  function buildGoogleCalendarUrl(ev) {
-    const startClean = ev.fecha.replace(/-/g, '') + 'T' + ev.horaInicio.replace(':', '') + '00';
-    const endClean = ev.fecha.replace(/-/g, '') + 'T' + ev.horaFin.replace(':', '') + '00';
-    const text = encodeURIComponent(ev.titulo);
-    const details = encodeURIComponent(`${ev.descripcion}\n\nPlus d'informations : ${ev.link}`);
-    const location = encodeURIComponent(ev.lugar);
-
-    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${startClean}/${endClean}&details=${details}&location=${location}`;
+  function getAgendaInfo(agendaId) {
+    return AGENDAS.find(a => a.id === agendaId) || {
+      id: 'concerts-spectacles',
+      label: 'Agenda Culturel',
+      color: '#181818'
+    };
   }
 
-  // Formater la date en français (ex: "vendredi 18 décembre 2026")
-  function formatFrenchDate(dateStr) {
+  function parseDateLocal(dateStr) {
     const [y, m, d] = dateStr.split('-').map(Number);
-    const dateObj = new Date(y, m - 1, d);
-    return dateObj.toLocaleDateString('fr-FR', {
+    return new Date(y, m - 1, d);
+  }
+
+  function formatFrenchDate(dateStr) {
+    return parseDateLocal(dateStr).toLocaleDateString('fr-FR', {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -47,101 +73,152 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Séparer événements à venir et événements passés
-  const upcomingEvents = [];
-  const pastEvents = [];
+  function buildGoogleCalendarUrl(ev) {
+    const startClean = ev.fecha.replace(/-/g, '') + 'T' + ev.horaInicio.replace(':', '') + '00';
+    const endClean = ev.fecha.replace(/-/g, '') + 'T' + ev.horaFin.replace(':', '') + '00';
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.titulo)}&dates=${startClean}/${endClean}&details=${encodeURIComponent(ev.descripcion + '\n\nPlus d’infos : ' + ev.link)}&location=${encodeURIComponent(ev.lugar)}`;
+  }
 
-  events.forEach(ev => {
-    const [y, m, d] = ev.fecha.split('-').map(Number);
-    const evDate = new Date(y, m - 1, d);
-    if (evDate >= todayMidnight) {
-      upcomingEvents.push(ev);
-    } else {
-      pastEvents.push(ev);
-    }
-  });
+  const upcomingEvents = events
+    .filter(ev => parseDateLocal(ev.fecha) >= todayMidnight)
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-  // Trier par date croissante pour le futur, décroissante pour les archives
-  upcomingEvents.sort((a, b) => a.fecha.localeCompare(b.fecha));
-  pastEvents.sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const pastEvents = events
+    .filter(ev => parseDateLocal(ev.fecha) < todayMidnight)
+    .sort((a, b) => b.fecha.localeCompare(a.fecha));
 
-  // 1. REMPLIR LE HERO (Événements de la semaine ou prochains événements)
-  function renderHero() {
+  // 1. 4 HEROES DE LA SEMAINE (UN PAR AGENDA)
+  function renderFourHeroes() {
     const sevenDaysLater = new Date(todayMidnight);
     sevenDaysLater.setDate(todayMidnight.getDate() + 7);
 
-    let weekEvents = upcomingEvents.filter(ev => {
-      const [y, m, d] = ev.fecha.split('-').map(Number);
-      const evDate = new Date(y, m - 1, d);
-      return evDate <= sevenDaysLater;
-    });
+    fourHeroesContainer.innerHTML = AGENDAS.map((ag, index) => {
+      const agendaUpcoming = upcomingEvents.filter(ev => ev.agenda === ag.id);
+      let weekList = agendaUpcoming.filter(ev => parseDateLocal(ev.fecha) <= sevenDaysLater);
 
-    // Si moins de 2 événements dans les 7 jours, afficher les prochains à venir
-    if (weekEvents.length === 0) {
-      weekEvents = upcomingEvents.slice(0, 4);
-    }
+      // Si pas d'événement dans les 7 prochains jours pour cette sous-agenda, montrer les prochains à venir
+      if (weekList.length === 0) {
+        weekList = agendaUpcoming.slice(0, 3);
+      }
 
-    if (weekEvents.length === 0) {
-      heroCarousel.innerHTML = '<p>Aucun événement programmé cette semaine.</p>';
-      return;
-    }
+      const cardsHtml = weekList.length > 0
+        ? weekList.map(ev => `
+            <article class="hero-card" style="--agenda-color: ${ag.color};">
+              <div class="hero-card-media">
+                <span class="category-tag">${ev.sousCategorie || ag.label}</span>
+                <img src="${ev.imagen}" alt="${ev.titulo}" loading="lazy">
+              </div>
+              <div class="hero-card-body">
+                <div class="event-meta">${formatFrenchDate(ev.fecha)} · ${ev.horaInicio} — ${ev.lugar}</div>
+                <h4>${ev.titulo}</h4>
+                <p>${ev.descripcion}</p>
+                <div class="card-actions">
+                  <a href="${ev.link}" target="_blank" rel="noopener" class="btn-primary">Plus d'infos</a>
+                  <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener" class="btn-secondary">+ Google Agenda</a>
+                </div>
+              </div>
+            </article>
+          `).join('')
+        : `<p style="color: var(--muted); font-size: 0.9rem;">Aucun événement programmé pour le moment dans cet agenda.</p>`;
 
-    heroCarousel.innerHTML = weekEvents.map(ev => `
-      <article class="hero-card">
-        <div class="hero-card-media">
-          <span class="category-badge">${ev.categoria}</span>
-          <img src="${ev.imagen}" alt="${ev.titulo}" loading="lazy">
-        </div>
-        <div class="hero-card-body">
-          <div class="event-meta">${formatFrenchDate(ev.fecha)} · ${ev.horaInicio} — ${ev.lugar}</div>
-          <h3>${ev.titulo}</h3>
-          <p>${ev.descripcion}</p>
-          <div class="card-actions">
-            <a href="${ev.link}" target="_blank" rel="noopener" class="btn-primary">Découvrir / Réserver</a>
-            <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener" class="btn-secondary">+ Google Agenda</a>
+      return `
+        <div class="agenda-block" style="--agenda-color: ${ag.color};">
+          <div class="agenda-block-header">
+            <div class="agenda-title-group">
+              <span class="agenda-color-dot"></span>
+              <h3>${index + 1}. ${ag.label}</h3>
+            </div>
+            <div class="slider-controls">
+              <button class="hero-prev" data-target="carousel-${ag.id}" aria-label="Précédent">←</button>
+              <button class="hero-next" data-target="carousel-${ag.id}" aria-label="Suivant">→</button>
+            </div>
+          </div>
+          <div id="carousel-${ag.id}" class="hero-carousel">
+            ${cardsHtml}
           </div>
         </div>
-      </article>
-    `).join('');
+      `;
+    }).join('');
+
+    document.querySelectorAll('.hero-prev').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (el) el.scrollBy({ left: -380, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.hero-next').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (el) el.scrollBy({ left: 380, behavior: 'smooth' });
+      });
+    });
   }
 
-  // Contrôles du carrousel Hero
-  document.getElementById('prev-slide').addEventListener('click', () => {
-    heroCarousel.scrollBy({ left: -450, behavior: 'smooth' });
-  });
-  document.getElementById('next-slide').addEventListener('click', () => {
-    heroCarousel.scrollBy({ left: 450, behavior: 'smooth' });
-  });
+  // 2. LÉGENDE DES 4 COULEURS + CALENDRIER UNIQUE
+  function renderLegend() {
+    const allPill = `
+      <button class="legend-pill ${activeAgendaFilter === 'all' ? 'active-filter' : ''}" data-filter="all">
+        Toutes les agendas
+      </button>
+    `;
 
-  // 2. CALENDRIER INTERACTIF
+    const agendaPills = AGENDAS.map(ag => `
+      <button class="legend-pill ${activeAgendaFilter === ag.id ? 'active-filter' : ''}" data-filter="${ag.id}">
+        <span class="legend-swatch" style="background: ${ag.color};"></span>
+        ${ag.label}
+      </button>
+    `).join('');
+
+    colorLegendBar.innerHTML = allPill + agendaPills;
+
+    colorLegendBar.querySelectorAll('.legend-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeAgendaFilter = pill.dataset.filter;
+        renderLegend();
+        renderCalendar(displayedYear, displayedMonth);
+        renderInitialUpcomingList();
+      });
+    });
+  }
+
+  function getFilteredEvents() {
+    if (activeAgendaFilter === 'all') return events;
+    return events.filter(ev => ev.agenda === activeAgendaFilter);
+  }
+
   function renderCalendar(year, month) {
     calendarGrid.innerHTML = '';
     const monthDate = new Date(year, month, 1);
     currentMonthLabel.textContent = monthDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
 
-    // Ajuster pour que la semaine commence le lundi (0 = Lundi ... 6 = Dimanche)
     let firstDayIndex = monthDate.getDay() - 1;
     if (firstDayIndex < 0) firstDayIndex = 6;
 
     const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const pool = getFilteredEvents();
 
     for (let i = 0; i < firstDayIndex; i++) {
-      const emptyCell = document.createElement('div');
-      emptyCell.className = 'calendar-day empty';
-      calendarGrid.appendChild(emptyCell);
+      const empty = document.createElement('div');
+      empty.className = 'calendar-day empty';
+      calendarGrid.appendChild(empty);
     }
 
     for (let day = 1; day <= daysInMonth; day++) {
       const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      const dayEvents = events.filter(ev => ev.fecha === dateStr);
+      const dayEvents = pool.filter(ev => ev.fecha === dateStr);
+
+      // Couleurs uniques des agendas présents ce jour-là
+      const uniqueColors = [...new Set(dayEvents.map(ev => getAgendaInfo(ev.agenda).color))];
 
       const btn = document.createElement('button');
       btn.className = 'calendar-day';
-      btn.textContent = day;
-
-      if (dayEvents.length > 0) {
-        btn.classList.add('has-event');
-      }
+      btn.innerHTML = `
+        <span>${day}</span>
+        <span class="day-dots">
+          ${uniqueColors.map(c => `<span class="day-dot" style="background:${c};"></span>`).join('')}
+        </span>
+      `;
 
       btn.addEventListener('click', () => {
         document.querySelectorAll('.calendar-day').forEach(el => el.classList.remove('selected'));
@@ -157,48 +234,57 @@ document.addEventListener('DOMContentLoaded', async () => {
     selectedDateTitle.textContent = formatFrenchDate(dateStr);
 
     if (dayEvents.length === 0) {
-      dayEventsList.innerHTML = '<p style="color: var(--muted);">Aucun événement prévu à cette date.</p>';
+      dayEventsList.innerHTML = '<p style="color: var(--muted);">Aucun événement sur cette sélection à cette date.</p>';
       return;
     }
 
     dayEventsList.innerHTML = dayEvents.map(ev => {
-      const [y, m, d] = ev.fecha.split('-').map(Number);
-      const isPast = new Date(y, m - 1, d) < todayMidnight;
+      const ag = getAgendaInfo(ev.agenda);
+      const isPast = parseDateLocal(ev.fecha) < todayMidnight;
 
       return `
-        <div class="mini-event-card">
-          <span class="tag">${ev.categoria} · ${ev.horaInicio}</span>
+        <div class="mini-event-card" style="--ev-color: ${ag.color};">
+          <span class="tag">${ag.label} · ${ev.horaInicio}</span>
           <h4>${ev.titulo}</h4>
           <p>${ev.descripcion}</p>
-          <p style="font-size:0.8rem; color: var(--ink);">Lieu : ${ev.lugar}</p>
+          <p style="font-size: 0.8rem; color: var(--ink);">Lieu : ${ev.lugar}</p>
           <div class="card-actions">
             <a href="${ev.link}" target="_blank" rel="noopener" class="btn-primary">Plus d'infos</a>
-            ${!isPast ? `<a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener" class="btn-secondary">+ Google Agenda</a>` : `<span class="missed-stamp" style="position:static;">T'as perdu cet événement</span>`}
+            ${!isPast
+              ? `<a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener" class="btn-secondary">+ Google Agenda</a>`
+              : `<span class="missed-stamp" style="position:static;">T'as perdu cet événement</span>`
+            }
           </div>
         </div>
       `;
     }).join('');
   }
 
-  // Afficher par défaut les prochains événements dans le panneau latéral
   function renderInitialUpcomingList() {
     selectedDateTitle.textContent = 'Prochains rendez-vous';
-    const preview = upcomingEvents.slice(0, 3);
-    if (preview.length === 0) {
-      dayEventsList.innerHTML = '<p>Aucun événement à venir.</p>';
+    const list = upcomingEvents
+      .filter(ev => activeAgendaFilter === 'all' || ev.agenda === activeAgendaFilter)
+      .slice(0, 4);
+
+    if (list.length === 0) {
+      dayEventsList.innerHTML = '<p style="color: var(--muted);">Aucun événement à venir pour ce filtre.</p>';
       return;
     }
-    dayEventsList.innerHTML = preview.map(ev => `
-      <div class="mini-event-card">
-        <span class="tag">${ev.categoria} · ${formatFrenchDate(ev.fecha)}</span>
-        <h4>${ev.titulo}</h4>
-        <p>${ev.descripcion}</p>
-        <div class="card-actions">
-          <a href="${ev.link}" target="_blank" rel="noopener" class="btn-primary">Détails</a>
-          <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener" class="btn-secondary">+ Google Agenda</a>
+
+    dayEventsList.innerHTML = list.map(ev => {
+      const ag = getAgendaInfo(ev.agenda);
+      return `
+        <div class="mini-event-card" style="--ev-color: ${ag.color};">
+          <span class="tag">${ag.label} · ${formatFrenchDate(ev.fecha)}</span>
+          <h4>${ev.titulo}</h4>
+          <p>${ev.descripcion}</p>
+          <div class="card-actions">
+            <a href="${ev.link}" target="_blank" rel="noopener" class="btn-primary">Détails</a>
+            <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" rel="noopener" class="btn-secondary">+ Google Agenda</a>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   document.getElementById('prev-month').addEventListener('click', () => {
@@ -219,17 +305,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderCalendar(displayedYear, displayedMonth);
   });
 
-  // 3. ARCHIVES AUTOMATIQUES ("T'as perdu cet événement" + masquage image > 30 jours)
+  // 3. SOUS-AGENDAS LIÉES (COVOITURAGE, BLABLA ZONE, ETC.)
+  function renderSubagendas() {
+    subagendasGrid.innerHTML = subagendas.map(sub => `
+      <article class="subagenda-card">
+        <div>
+          <span class="subagenda-badge">Espace lié</span>
+          <h3>${sub.titre}</h3>
+          <p>${sub.description}</p>
+        </div>
+        <div>
+          <a href="${sub.link}" target="_blank" rel="noopener" class="btn-secondary">${sub.cta || 'Accéder'}</a>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // 4. ARCHIVES ("T'as perdu cet événement" + image masquée > 30 jours)
   function renderArchives() {
     if (pastEvents.length === 0) {
-      archiveGrid.innerHTML = '<p style="color: var(--muted);">Aucun événement archivé pour le moment.</p>';
+      archiveGrid.innerHTML = '<p style="color: var(--muted);">Aucun événement passé pour le moment.</p>';
       return;
     }
 
     archiveGrid.innerHTML = pastEvents.map(ev => {
-      const [y, m, d] = ev.fecha.split('-').map(Number);
-      const evDate = new Date(y, m - 1, d);
-      const diffDays = Math.floor((todayMidnight - evDate) / (1000 * 60 * 60 * 24));
+      const ag = getAgendaInfo(ev.agenda);
+      const diffDays = Math.floor((todayMidnight - parseDateLocal(ev.fecha)) / (1000 * 60 * 60 * 24));
       const imageExpired = diffDays > 30 || !ev.imagen;
 
       return `
@@ -242,19 +343,64 @@ document.addEventListener('DOMContentLoaded', async () => {
             <span class="missed-stamp">T'as perdu cet événement</span>
           </div>
           <div class="archive-body">
-            <span class="tag" style="font-size:0.72rem; color:var(--muted); text-transform:uppercase;">${ev.categoria} · ${formatFrenchDate(ev.fecha)}</span>
+            <span style="font-size:0.72rem; color:${ag.color}; text-transform:uppercase; font-weight:500;">${ag.label} · ${formatFrenchDate(ev.fecha)}</span>
             <h3>${ev.titulo}</h3>
             <p>${ev.descripcion}</p>
-            <a href="${ev.link}" target="_blank" rel="noopener" class="archive-link">Voir la fiche de l'événement →</a>
+            <a href="${ev.link}" target="_blank" rel="noopener" class="archive-link">Voir l'événement →</a>
           </div>
         </article>
       `;
     }).join('');
   }
 
+  // 5. MENTIONS LÉGALES & POLITIQUE DE CONFIDENTIALITÉ
+  const legalDrawer = document.getElementById('legal-drawer');
+  const legalContent = document.getElementById('legal-content');
+  const tabMentions = document.getElementById('tab-mentions');
+  const tabPrivacy = document.getElementById('tab-privacy');
+
+  const LEGAL_TEXTS = {
+    mentions: `
+      <h3>Mentions légales</h3>
+      <p><strong>Éditeur de la programmation :</strong> Direction culturelle / Équipe de l'Agenda Culturel (à compléter avec vos coordonnées officielles).</p>
+      <p><strong>Conception et développement web :</strong> Réalisé par [Ton Nom] — GitHub : github.com/TON_UTILISATEUR_GITHUB.</p>
+      <p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis).</p>
+    `,
+    privacy: `
+      <h3>Politique de confidentialité</h3>
+      <p><strong>Données collectées :</strong> Ce site vitrine n'impose pas de création de compte aux visiteurs et ne dépose pas de cookies publicitaires.</p>
+      <p><strong>Liens externes :</strong> Les boutons « + Google Agenda » ouvrent un lien vers Google Calendar avec les informations de l'événement sélectionné. Les liens vers les billetteries ou groupes de discussion renvoient vers leurs plateformes respectives.</p>
+      <p><strong>Contact :</strong> Pour toute question relative aux données ou au retrait d'un contenu, contactez l'équipe éditoriale.</p>
+    `
+  };
+
+  function openLegal(type) {
+    legalDrawer.hidden = false;
+    if (type === 'privacy') {
+      tabPrivacy.classList.add('active');
+      tabMentions.classList.remove('active');
+      legalContent.innerHTML = LEGAL_TEXTS.privacy;
+    } else {
+      tabMentions.classList.add('active');
+      tabPrivacy.classList.remove('active');
+      legalContent.innerHTML = LEGAL_TEXTS.mentions;
+    }
+    legalDrawer.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.getElementById('open-mentions').addEventListener('click', () => openLegal('mentions'));
+  document.getElementById('open-privacy').addEventListener('click', () => openLegal('privacy'));
+  tabMentions.addEventListener('click', () => openLegal('mentions'));
+  tabPrivacy.addEventListener('click', () => openLegal('privacy'));
+  document.getElementById('close-legal').addEventListener('click', () => {
+    legalDrawer.hidden = true;
+  });
+
   // Initialisation
-  renderHero();
+  renderFourHeroes();
+  renderLegend();
   renderCalendar(displayedYear, displayedMonth);
   renderInitialUpcomingList();
+  renderSubagendas();
   renderArchives();
 });

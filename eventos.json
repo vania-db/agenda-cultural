@@ -1,62 +1,92 @@
-[
-  {
-    "id": "concert-hiver-2026",
-    "titulo": "Quatuor à Cordes : Nocturnes d'Hiver",
-    "categoria": "Concert",
-    "fecha": "2026-12-16",
-    "horaInicio": "20:00",
-    "horaFin": "22:00",
-    "lugar": "Auditorium Saint-Germain",
-    "imagen": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80",
-    "descripcion": "Un programme intimiste autour de Debussy, Ravel et des créations contemporaines pour cordes.",
-    "link": "https://exemple.fr/billetterie-quatuor"
-  },
-  {
-    "id": "expo-lumiere-2026",
-    "titulo": "Exposition : Architectures de Lumière",
-    "categoria": "Exposition",
-    "fecha": "2026-12-18",
-    "horaInicio": "18:30",
-    "horaFin": "21:00",
-    "lugar": "Galerie du Cloître",
-    "imagen": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80",
-    "descripcion": "Vernissage et parcours sensoriel à travers douze installations monumentales.",
-    "link": "https://exemple.fr/expo-lumiere"
-  },
-  {
-    "id": "conf-design-2026",
-    "titulo": "Conférence : L'Art dans l'Espace Public",
-    "categoria": "Conférence",
-    "fecha": "2026-12-22",
-    "horaInicio": "19:00",
-    "horaFin": "20:30",
-    "lugar": "Amphithéâtre des Arts",
-    "imagen": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80",
-    "descripcion": "Table ronde avec trois urbanistes et plasticiens sur le rôle culturel des places urbaines.",
-    "link": "https://exemple.fr/conference-art"
-  },
-  {
-    "id": "spectacle-passe-recent",
-    "titulo": "Danse Contemporaine : Corps & Mémoire",
-    "categoria": "Spectacle",
-    "fecha": "2026-12-04",
-    "horaInicio": "20:30",
-    "horaFin": "22:00",
-    "lugar": "Théâtre de la Ville",
-    "imagen": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80",
-    "descripcion": "Pièce chorégraphique pour six danseurs explorant la mémoire collective.",
-    "link": "https://exemple.fr/danse-memoire"
-  },
-  {
-    "id": "expo-passee-30j",
-    "titulo": "Rétrospective Photographie Argentique",
-    "categoria": "Exposition",
-    "fecha": "2026-10-20",
-    "horaInicio": "14:00",
-    "horaFin": "19:00",
-    "lugar": "Pavillon Ouest",
-    "imagen": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=80",
-    "descripcion": "Tirages originaux des années 1970 issus des archives municipales.",
-    "link": "https://exemple.fr/retrospective-photo"
-  }
-]
+{
+  "subagendas": [
+    {
+      "id": "orga-covoiturage",
+      "titre": "Orga covoiturage",
+      "description": "Proposez ou trouvez une place en voiture pour rejoindre les concerts, spectacles, stages ou marchés d'art.",
+      "link": "https://exemple.fr/covoiturage",
+      "cta": "Organiser un trajet"
+    },
+    {
+      "id": "blabla-zone",
+      "titre": "Blabla zone (questions et discussions)",
+      "description": "Un espace dédié aux questions pratiques, retours d'expérience et échanges sans encombrer le fil d'annonces.",
+      "link": "https://exemple.fr/blabla-zone",
+      "cta": "Rejoindre la discussion"
+    },
+    {
+      "id": "communaute-infos",
+      "titre": "Infos & vie de la communauté",
+      "description": "Règles de partage, appels à bénévoles et liens utiles de la communauté.",
+      "link": "https://exemple.fr/communaute",
+      "cta": "Voir les infos"
+    }
+  ],
+  "events": [
+    {
+      "id": "concert-01",
+      "agenda": "concerts-spectacles",
+      "sousCategorie": "Concert",
+      "titulo": "Quatuor à Cordes : Nocturnes d'Hiver",
+      "fecha": "2026-12-16",
+      "horaInicio": "20:00",
+      "horaFin": "22:00",
+      "lugar": "Auditorium Saint-Germain",
+      "imagen": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Programme musical autour de Debussy et Ravel.",
+      "link": "https://exemple.fr/billetterie-quatuor"
+    },
+    {
+      "id": "atelier-01",
+      "agenda": "stages-ateliers",
+      "sousCategorie": "Stage Danse",
+      "titulo": "Stage d'Initiation à la Danse Contemporaine",
+      "fecha": "2026-12-17",
+      "horaInicio": "18:30",
+      "horaFin": "20:30",
+      "lugar": "Studio du Parc",
+      "imagen": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Atelier ouvert à tous niveaux autour de l'improvisation et de l'espace.",
+      "link": "https://exemple.fr/stage-danse"
+    },
+    {
+      "id": "jeux-01",
+      "agenda": "jeux-societe",
+      "sousCategorie": "Soirée Jeux",
+      "titulo": "Soirée Jeux de Société & Stratégie",
+      "fecha": "2026-12-18",
+      "horaInicio": "19:00",
+      "horaFin": "23:00",
+      "lugar": "Café Associatif des Halles",
+      "imagen": "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Tables découvertes, jeux coopératifs et ambiance conviviale.",
+      "link": "https://exemple.fr/soiree-jeux"
+    },
+    {
+      "id": "foire-01",
+      "agenda": "foires-marche-art",
+      "sousCategorie": "Marché d'art",
+      "titulo": "Marché de Créateurs & Estampes d'Hiver",
+      "fecha": "2026-12-19",
+      "horaInicio": "11:00",
+      "horaFin": "19:00",
+      "lugar": "Halle des Arts",
+      "imagen": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Rencontre avec des illustrateurs, céramistes et graveurs locaux.",
+      "link": "https://exemple.fr/marche-art"
+    },
+    {
+      "id": "archive-01",
+      "agenda": "concerts-spectacles",
+      "sousCategorie": "Exposition",
+      "titulo": "Rétrospective Photographie Argentique",
+      "fecha": "2026-10-15",
+      "horaInicio": "14:00",
+      "horaFin": "19:00",
+      "lugar": "Pavillon Ouest",
+      "imagen": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=900&q=80",
+      "descripcion": "Tirages anciens issus des archives.",
+      "link": "https://exemple.fr/retrospective"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agenda Culturelle — Programmation & Événements</title>
+  <title>Agenda Culturel — Programmation & Communauté</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -14,82 +14,126 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <span class="brand-kicker">Saison 2026 — 2027</span>
+        <span class="brand-kicker">Communauté & Programmation</span>
         <h1>Agenda Culturel</h1>
       </div>
       <nav class="main-nav">
-        <a href="#cette-semaine">Cette semaine</a>
+        <a href="#heros-semaine">Cette semaine</a>
         <a href="#calendrier">Calendrier</a>
+        <a href="#communaute">Covoiturage & Blabla</a>
         <a href="#archives">Archives</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- HERO : ÉVÉNEMENTS DE LA SEMAINE -->
-    <section id="cette-semaine" class="hero-section">
+    <!-- 4 HEROES DE LA SEMAINE (1 PAR AGENDA CULTURELLE) -->
+    <section id="heros-semaine" class="heroes-section">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-intro">
           <h2>À l'affiche cette semaine</h2>
-          <div class="slider-controls">
-            <button id="prev-slide" aria-label="Précédent">←</button>
-            <button id="next-slide" aria-label="Suivant">→</button>
-          </div>
+          <p class="section-subtitle">Les 4 agendas culturelles réunies en un seul coup d'œil.</p>
         </div>
-        <div id="hero-carousel" class="hero-carousel" aria-live="polite">
+        <div id="four-heroes-container" class="four-heroes-stack">
           <!-- Généré dynamiquement par app.js -->
         </div>
       </div>
     </section>
 
-    <!-- CALENDRIER INTERACTIF & DÉTAIL DU JOUR -->
+    <!-- CALENDRIER UNIQUE À 4 COULEURS -->
     <section id="calendrier" class="calendar-section">
-      <div class="container calendar-layout">
-        <div class="calendar-wrapper">
-          <div class="calendar-header">
-            <button id="prev-month" aria-label="Mois précédent">←</button>
-            <h2 id="current-month-label">Décembre 2026</h2>
-            <button id="next-month" aria-label="Mois suivant">→</button>
-          </div>
-          <div class="calendar-weekdays">
-            <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
-          </div>
-          <div id="calendar-grid" class="calendar-grid">
-            <!-- Cases du mois générées par app.js -->
-          </div>
-          <p class="calendar-legend"><span class="dot-sample"></span> Jour avec événement programmé</p>
+      <div class="container">
+        <div class="section-intro">
+          <h2>Calendrier général</h2>
+          <p class="section-subtitle">Un seul calendrier différencié par couleur selon l'agenda.</p>
         </div>
 
-        <aside class="day-detail-panel">
-          <span class="detail-kicker">Sélection du jour</span>
-          <h3 id="selected-date-title">Tous les événements à venir</h3>
-          <div id="day-events-list" class="day-events-list">
-            <!-- Fiches des événements du jour sélectionné -->
+        <div class="color-legend-bar" id="color-legend-bar">
+          <!-- Légende des 4 agendas générée par app.js -->
+        </div>
+
+        <div class="calendar-layout">
+          <div class="calendar-wrapper">
+            <div class="calendar-header">
+              <button id="prev-month" aria-label="Mois précédent">←</button>
+              <h3 id="current-month-label">Décembre 2026</h3>
+              <button id="next-month" aria-label="Mois suivant">→</button>
+            </div>
+            <div class="calendar-weekdays">
+              <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid">
+              <!-- Jours générés par app.js -->
+            </div>
           </div>
-        </aside>
+
+          <aside class="day-detail-panel">
+            <span class="detail-kicker">Programmation</span>
+            <h3 id="selected-date-title">Prochains rendez-vous</h3>
+            <div id="day-events-list" class="day-events-list">
+              <!-- Événements du jour -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUS-AGENDAS / ESPACES LIÉS -->
+    <section id="communaute" class="subagendas-section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Espaces liés à l'Agenda</h2>
+          <p class="section-subtitle">Pour organiser les trajets et discuter sans surcharger la programmation.</p>
+        </div>
+        <div id="subagendas-grid" class="subagendas-grid">
+          <!-- Cartes des sous-agendas générées par app.js -->
+        </div>
       </div>
     </section>
 
     <!-- ARCHIVES AUTOMATIQUES -->
     <section id="archives" class="archive-section">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2>Événements passés</h2>
-            <p class="section-subtitle">Mémoire de la programmation récente</p>
-          </div>
+        <div class="section-intro">
+          <h2>Événements passés</h2>
+          <p class="section-subtitle">Les visuels de plus de 30 jours sont automatiquement retirés.</p>
         </div>
         <div id="archive-grid" class="archive-grid">
-          <!-- Événements passés générés par app.js -->
+          <!-- Archives générées par app.js -->
         </div>
       </div>
     </section>
   </main>
 
+  <!-- MENTIONS LÉGALES & POLITIQUE DE CONFIDENTIALITÉ (VUE INTERACTIVE) -->
+  <section id="legal-drawer" class="legal-section" hidden>
+    <div class="container legal-box">
+      <div class="legal-top">
+        <div class="legal-tabs">
+          <button id="tab-mentions" class="legal-tab active">Mentions légales</button>
+          <button id="tab-privacy" class="legal-tab">Politique de confidentialité</button>
+        </div>
+        <button id="close-legal" class="btn-secondary">Fermer</button>
+      </div>
+      <div id="legal-content" class="legal-content"></div>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Agenda Culturel — Mis à jour chaque semaine.</p>
-      <p class="footer-note">Les visuels d'archives de plus de 30 jours sont automatiquement retirés.</p>
+      <div class="footer-left">
+        <p>© 2026 Agenda Culturel. Tous droits réservés.</p>
+        <p class="creator-credit">
+          Créé par <strong>Ton Nom</strong> —
+          <a href="https://github.com/TON_UTILISATEUR_GITHUB" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="https://ton-portfolio.example.com" target="_blank" rel="noopener">Portfolio</a>
+        </p>
+      </div>
+      <div class="footer-right">
+        <button id="open-mentions" class="link-btn">Mentions légales</button>
+        <span>·</span>
+        <button id="open-privacy" class="link-btn">Politique de confidentialité</button>
+      </div>
     </div>
   </footer>
 
